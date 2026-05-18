@@ -1,0 +1,15 @@
+LOCAL_PATH := $(call my-dir)
+
+EXTERNAL_SRC_PATH = $(LOCAL_PATH)/../../../../..
+
+LOCAL_SRC_FILES := $(wildcard $(EXTERNAL_SRC_PATH)/*.c)
+
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := jpegtran
+
+LOCAL_EXPORT_C_INCLUDES := $(EXTERNAL_SRC_PATH)
+LOCAL_LDLIBS := -llog -landroid
+LOCAL_CFLAGS += -DNDEBUG
+
+include $(BUILD_SHARED_LIBRARY)
